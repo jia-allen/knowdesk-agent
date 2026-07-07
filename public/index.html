@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>智能客服文档问答 Agent</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <aside class="knowledge-panel">
+          <div class="brand-row">
+            <div class="brand-mark">A</div>
+            <div>
+              <h1>客服知识库 Agent</h1>
+              <p id="healthText">正在连接服务...</p>
+            </div>
+          </div>
+
+          <div class="metric-grid" aria-label="知识库状态">
+            <div class="metric">
+              <span class="metric-value" id="docCount">0</span>
+              <span class="metric-label">文档</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value" id="chunkCount">0</span>
+              <span class="metric-label">片段</span>
+            </div>
+          </div>
+
+          <form id="documentForm" class="document-form">
+            <label for="documentTitle">文档标题</label>
+            <input id="documentTitle" name="title" placeholder="例如：售后政策补充" />
+
+            <label for="documentContent">文档内容</label>
+            <textarea id="documentContent" name="content" rows="9" placeholder="把 FAQ、产品政策、客服话术粘贴到这里"></textarea>
+
+            <button type="submit">添加到知识库</button>
+            <p class="form-status" id="documentStatus"></p>
+          </form>
+
+          <div class="document-list" id="documentList" aria-label="已加载文档"></div>
+        </aside>
+
+        <section class="chat-panel">
+          <div class="chat-header">
+            <div>
+              <h2>问答调试台</h2>
+              <p id="modeText">本地抽取式回答</p>
+            </div>
+            <button class="ghost-button" id="clearButton" type="button">清空</button>
+          </div>
+
+          <form id="askForm" class="ask-form">
+            <textarea id="questionInput" rows="4" placeholder="例如：专业版购买后还能退款吗？"></textarea>
+            <div class="ask-actions">
+              <div class="sample-row">
+                <button type="button" class="sample-question">上传卡在 99% 怎么办？</button>
+                <button type="button" class="sample-question">团队版回收站保留多久？</button>
+                <button type="button" class="sample-question">客服可以要验证码吗？</button>
+              </div>
+              <button type="submit" id="askButton">提问</button>
+            </div>
+          </form>
+
+          <div class="answer-area" id="answerArea">
+            <div class="empty-state">
+              <span class="empty-icon">?</span>
+              <p>输入一个客户问题，Agent 会先检索知识库，再基于证据回答。</p>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
